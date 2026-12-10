@@ -1,0 +1,72 @@
+
+### 1. GET รายการจองทั้งหมด
+GET http://localhost:3000/v1/bookings
+
+### 2. GET แบ่งหน้า
+GET http://localhost:3000/v1/bookings?page=1&limit=3
+
+### 3. GET กรองตามห้อง
+GET http://localhost:3000/v1/bookings?room=R301
+
+### 4. GET กรองตามวันที่
+GET http://localhost:3000/v1/bookings?date=2026-12-10
+
+### 5. GET กรองห้องและวันที่พร้อมกัน
+GET http://localhost:3000/v1/bookings?room=R301&date=2026-12-12
+
+### 6. GET ค้นหาชื่อผู้จอง
+GET http://localhost:3000/v1/bookings/search?q=สมชาย
+
+### 7. GET ดูข้อมูลตาม ID
+GET http://localhost:3000/v1/bookings/1
+
+### 8. POST เพิ่มรายการจอง
+POST http://localhost:3000/v1/bookings
+Content-Type: application/json
+
+{
+  "room": "R301",
+  "bookedBy": "ผู้จองทดสอบ",
+  "date": "2026-12-15",
+  "startHour": 10,
+  "hours": 2
+}
+
+### 9. PATCH แก้ไขรายการจอง ID 11
+PATCH http://localhost:3000/v1/bookings/11
+Content-Type: application/json
+
+{
+  "bookedBy": "ผู้จองทดสอบแก้ไข",
+  "startHour": 11
+}
+
+### 10. DELETE ลบรายการจอง ID 11
+DELETE http://localhost:3000/v1/bookings/11
+
+### 11. GET ตรวจสอบรายการที่ถูกลบ
+GET http://localhost:3000/v1/bookings/11
+
+### 12. POST วันที่ไม่ถูกต้อง (400)
+POST http://localhost:3000/v1/bookings
+Content-Type: application/json
+
+{
+  "room": "R301",
+  "bookedBy": "ทดสอบวันที่ผิด",
+  "date": "2026-02-30",
+  "startHour": 10,
+  "hours": 2
+}
+
+### 13. POST เวลาเริ่มต้นไม่ถูกต้อง (400)
+POST http://localhost:3000/v1/bookings
+Content-Type: application/json
+
+{
+  "room": "R301",
+  "bookedBy": "ทดสอบเวลาผิด",
+  "date": "2026-12-15",
+  "startHour": 19,
+  "hours": 2
+}

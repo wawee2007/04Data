@@ -1,0 +1,62 @@
+
+### 1. GET อุปกรณ์ทั้งหมด
+GET http://localhost:3000/v1/equipments
+
+### 2. GET อุปกรณ์แบบแบ่งหน้า
+GET http://localhost:3000/v1/equipments?page=1&limit=5
+
+### 3. GET กรองตามประเภทและสถานะ
+GET http://localhost:3000/v1/equipments?type=camera&status=available
+
+### 4. GET ค้นหาด้วยชื่อ
+GET http://localhost:3000/v1/equipments/search?q=Canon
+
+### 5. GET อุปกรณ์ตาม ID
+GET http://localhost:3000/v1/equipments/1
+
+### 6. POST เพิ่มอุปกรณ์
+POST http://localhost:3000/v1/equipments
+Content-Type: application/json
+
+{
+  "name": "iPad Pro",
+  "type": "laptop",
+  "status": "available",
+  "pricePerDay": 400,
+  "year": 2568
+}
+
+### 7. PATCH แก้ไขอุปกรณ์ ID 11
+PATCH http://localhost:3000/v1/equipments/11
+Content-Type: application/json
+
+{
+  "pricePerDay": 600
+}
+
+### 8. DELETE ลบอุปกรณ์ ID 11
+DELETE http://localhost:3000/v1/equipments/11
+
+### 9. ทดสอบข้อมูลผิดพลาด: type ไม่ถูกต้อง
+POST http://localhost:3000/v1/equipments
+Content-Type: application/json
+
+{
+  "name": "Test Equipment",
+  "type": "phone",
+  "status": "available",
+  "pricePerDay": 100,
+  "year": 2568
+}
+
+### 10. ทดสอบข้อมูลผิดพลาด: status ไม่ถูกต้อง
+POST http://localhost:3000/v1/equipments
+Content-Type: application/json
+
+{
+  "name": "Test Equipment",
+  "type": "camera",
+  "status": "lost",
+  "pricePerDay": 100,
+  "year": 2568
+}

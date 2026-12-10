@@ -1,0 +1,75 @@
+
+### 1. GET all menus
+GET http://localhost:3000/v1/menus
+
+### 2. GET menus pagination
+GET http://localhost:3000/v1/menus?page=1&limit=3
+
+### 3. Filter by shop
+GET http://localhost:3000/v1/menus?shop=ครัวแม่โจ้
+
+### 4. Filter by maxPrice
+GET http://localhost:3000/v1/menus?maxPrice=50
+
+### 5. Filter by shop and maxPrice
+GET http://localhost:3000/v1/menus?shop=ครัวแม่โจ้&maxPrice=50
+
+### 6. Search menus
+GET http://localhost:3000/v1/menus/search?q=ข้าว
+
+### 7. Get menu by ID
+GET http://localhost:3000/v1/menus/1
+
+### 8. Create menu
+POST http://localhost:3000/v1/menus
+Content-Type: application/json
+
+{
+  "name": "ข้าวไข่เจียว",
+  "shop": "ร้านอาหารตามสั่ง",
+  "category": "rice",
+  "price": 40,
+  "spicyLevel": 0
+}
+
+### 9. Update menu (ใช้ ID 11 หลังจาก Create)
+PATCH http://localhost:3000/v1/menus/11
+Content-Type: application/json
+
+{
+  "name": "ข้าวไข่เจียวหมูสับ",
+  "price": 50
+}
+
+### 10. Delete menu (ใช้ ID 11 หลังจาก Create)
+DELETE http://localhost:3000/v1/menus/11
+
+### 11. Invalid maxPrice
+GET http://localhost:3000/v1/menus?maxPrice=-1
+
+### 12. Invalid category
+POST http://localhost:3000/v1/menus
+Content-Type: application/json
+
+{
+  "name": "ข้าวผัด",
+  "shop": "ร้านอาหาร",
+  "category": "snack",
+  "price": 40,
+  "spicyLevel": 0
+}
+
+### 13. Invalid price
+POST http://localhost:3000/v1/menus
+Content-Type: application/json
+
+{
+  "name": "ข้าวผัด",
+  "shop": "ร้านอาหาร",
+  "category": "rice",
+  "price": 600,
+  "spicyLevel": 0
+}
+
+### 14. Not found
+GET http://localhost:3000/v1/menus/999

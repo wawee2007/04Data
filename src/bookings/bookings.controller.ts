@@ -1,3 +1,4 @@
+
 import {
   Body,
   Controller,
@@ -10,8 +11,10 @@ import {
   Post,
   Query,
 } from '@nestjs/common';
+
 import { ZodValidationPipe } from '../common/pipes/zod-validation.pipe.js';
 import { BookingsService } from './bookings.service.js';
+
 import {
   CreateBookingSchema,
   QueryBookingsSchema,
@@ -25,7 +28,9 @@ import {
 
 @Controller({ path: 'bookings', version: '1' })
 export class BookingsController {
-  constructor(private readonly bookingsService: BookingsService) {}
+  constructor(
+    private readonly bookingsService: BookingsService,
+  ) {}
 
   @Get()
   findAll(
@@ -38,18 +43,22 @@ export class BookingsController {
       query.room,
       query.date,
     );
-  }
+  }//อ่านข้อมูลทั้งหมดของการจอง โดยสามารถกรองข้อมูลตามหน้า (page), จำนวนรายการต่อหน้า (limit), ห้อง (room), และวันที่ (date) ได้
 
   @Get('search')
-  search(
+  async search(
     @Query(new ZodValidationPipe(SearchBookingsSchema))
     query: SearchBookingsDto,
   ) {
-    return { data: this.bookingsService.search(query.q) };
+    return {
+      data: await this.bookingsService.search(query.q),
+    };
   }
 
   @Get(':id')
-  findOne(@Param('id', ParseIntPipe) id: number) {
+  findOne(
+    @Param('id', ParseIntPipe) id: number,
+  ) {
     return this.bookingsService.findOne(id);
   }
 
@@ -72,7 +81,9 @@ export class BookingsController {
 
   @Delete(':id')
   @HttpCode(204)
-  remove(@Param('id', ParseIntPipe) id: number): void {
-    this.bookingsService.remove(id);
+  remove(
+    @Param('id', ParseIntPipe) id: number,
+  ): Promise<void> {
+    return this.bookingsService.remove(id);
   }
-}
+}//เมื่อลบข้อมูลการจองแล้ว จะส่งสถานะ HTTP 204 (No Content) กลับไปยังผู้เรียก

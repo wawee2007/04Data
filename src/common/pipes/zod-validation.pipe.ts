@@ -4,7 +4,8 @@ import {
   Injectable,
   PipeTransform,
 } from '@nestjs/common';
-
+//Pipe มีไว้ตรวจสอบและแปลงข้อมูลก่อนส่งเข้า Controller ว่าข้อมูลที่ส่งมาถูกต้องตาม schema หรือไม่
+//Pipe ส่งข้อมูลไปตรวจด้วย Zod Schema
 import { ZodType } from 'zod';
 
 @Injectable()
@@ -23,8 +24,10 @@ export class ZodValidationPipe implements PipeTransform {
           message: issue.message,
         })),
       });
-    }
+    }//ไว้ตรวจสอบความถูกต้องของข้อมูลที่ส่งเข้ามาในคำขอ (request) โดยใช้ Zod schema ที่กำหนดไว้ หากข้อมูลไม่ถูกต้อง จะโยนข้อผิดพลาด 
+    //BadRequestException พร้อมรายละเอียดของข้อผิดพลาด
 
     return result.data;
   }
-}
+}//ตัวกลางที่นำข้อมูลไปตรวจschemaก่อนส่งเข้าController
+//ถ้าข้อมูลไม่ผ่านมันก้จะส่งError 400กลับไปให้ผู้ใช้
